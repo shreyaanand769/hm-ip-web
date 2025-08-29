@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HomeImprove — Transforming Houses Into Dream Homes</title>
+  <meta name="description" content="Luxury-focused home improvement: interior design, renovations, kitchen remodeling, painting, wallpapers & detailing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --accent:#caa83a; --muted:#9aa4b2; --glass: rgba(255,255,255,0.06);
+      --max-width:1200px; --radius:16px; --gap:24px; --ease:cubic-bezier(.2,.9,.2,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#02040a 0%, #071226 100%);color:#e9eef6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* NAV */
+    header{position:fixed;left:0;right:0;top:0;z-index:60;backdrop-filter: blur(8px);background:linear-gradient(180deg, rgba(6,10,20,0.55), rgba(6,10,20,0.25));border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#111827,#0f1724);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-family:'Playfair Display',serif}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:whitesmoke;opacity:.9}
+    .cta{background:linear-gradient(90deg,var(--accent),#f6d87a);color:#071226;padding:10px 16px;border-radius:12px;font-weight:700}
+
+    /* HERO */
+    .hero{height:92vh;min-height:640px;display:grid;align-items:center;position:relative;overflow:hidden}
+    .parallax-bg{position:absolute;inset:0;background-image: linear-gradient(180deg, rgba(7,10,14,0.25), rgba(7,10,14,0.55)), url('https://images.unsplash.com/photo-1505691723518-36a5f66f4f83?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');background-size:cover;background-position:center center;transform:translateZ(0);will-change:transform}
+    .hero .overlay{position:relative;z-index:2}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
+    .hero h1{font-family:'Playfair Display', serif;font-size:48px;line-height:1.02;margin:0 0 12px;color:#fff}
+    .hero p{color:var(--muted);font-size:18px;margin:0 0 20px}
+    .hero .actions{display:flex;gap:12px}
+
+    /* SERVICES */
+    section{padding:100px 0;position:relative}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);min-height:170px;display:flex;flex-direction:column;gap:8px}
+    .card h3{margin:0;font-size:20px}
+    .tag{font-size:13px;color:var(--muted)}
+
+    /* PORTFOLIO */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{position:relative;border-radius:12px;overflow:hidden;min-height:220px}
+    .project img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+    .project:hover img{transform:scale(1.06)}
+    .project .meta{position:absolute;left:16px;bottom:16px;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.5));padding:10px 14px;border-radius:10px}
+
+    /* BEFORE/AFTER */
+    .before-after{display:flex;gap:14px;align-items:center}
+    .ba-wrap{position:relative;flex:1;border-radius:12px;overflow:hidden;min-height:320px}
+    .ba-wrap img{width:100%;height:100%;object-fit:cover}
+    .ba-slider{position:absolute;left:0;right:0;top:0;bottom:0}
+    .ba-handle{position:absolute;top:50%;transform:translateY(-50%);left:50%;width:4px;background:linear-gradient(180deg,#fff,#ddd);height:100%;cursor:ew-resize}
+    .ba-range{position:absolute;left:12px;right:12px;bottom:12px}
+
+    /* TESTIMONIALS */
+    .testimonials{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .test-card{background:var(--glass);padding:24px;border-radius:12px}
+
+    /* CONTACT */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit;font-size:15px}
+    textarea{grid-column:1/3;min-height:120px}
+
+    footer{padding:36px 0;color:var(--muted)}
+
+    /* ANIMATIONS */
+    .fadeUp{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease), transform .6s var(--ease)}
+    .inView{opacity:1;transform:none}
+
+    /* RESPONSIVE */
+    @media (max-width:1000px){.hero-grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(2,1fr)}.portfolio-grid{grid-template-columns:repeat(2,1fr)}.testimonials{grid-template-columns:1fr}}
+    @media (max-width:720px){.nav ul{display:none}.hero{min-height:72vh}.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.portfolio-grid{grid-template-columns:1fr}.container{padding:0 16px}header{position:sticky}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">HI</div>
+        <div>
+          <div style="font-weight:700">HomeImprove</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Design • Renovation • Detailing</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact" class="cta">Get a Free Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="parallax-bg" data-speed="0.4" aria-hidden="true"></div>
+      <div class="container overlay">
+        <div class="hero-grid">
+          <div>
+            <h1>Transforming Houses<br/>Into Dream Homes</h1>
+            <p>From cinematic interiors to full-scale renovations — we craft spaces that feel personal, purposeful and timeless.</p>
+            <div class="actions">
+              <a href="#contact" class="cta">Request Consultation</a>
+              <a href="#portfolio" style="padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.04);">View Portfolio</a>
+            </div>
+            <div style="margin-top:22px;color:var(--muted);font-size:14px">Trusted by homeowners & architects. Available nationwide.</div>
+          </div>
+          <div style="align-self:start">
+            <div style="background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+              <strong>Quick Quote</strong>
+              <form id="quickForm" style="display:grid;gap:8px;margin-top:10px">
+                <input type="text" name="name" placeholder="Your name" required />
+                <input type="tel" name="phone" placeholder="Phone / WhatsApp" required />
+                <select name="service">
+                  <option>Interior Design</option>
+                  <option>Kitchen Remodeling</option>
+                  <option>Full Renovation</option>
+                  <option>Painting & Wallpaper</option>
+                </select>
+                <button type="submit" class="cta" style="margin-top:6px">Get Quote</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="container fadeUp" style="padding-top:30px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:14px">Our Services</h2>
+      <p style="color:var(--muted);margin-bottom:22px">Comprehensive services that cover every step — design, build, finish.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="tag">Interior Design</div>
+          <h3>End-to-end design & 3D mockups</h3>
+          <p style="color:var(--muted)">Moodboards, space planning and photoreal renders to preview your home before the first nail.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Renovation</div>
+          <h3>Structural & aesthetic renovation</h3>
+          <p style="color:var(--muted)">From reworks to full remodels — project management from permits to handover.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Kitchen Remodeling</div>
+          <h3>Custom kitchens that work & wow</h3>
+          <p style="color:var(--muted)">Smart storage, durable surfaces and luxurious finishes tailored to your lifestyle.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Painting & Wallpapers</div>
+          <h3>Color mastery & perfect finishes</h3>
+          <p style="color:var(--muted)">Expert color consultations, premium paints and precision wallpaper installation.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Detailing & Finishing</div>
+          <h3>Millimetre-perfect finishing touches</h3>
+          <p style="color:var(--muted)">Joinery, trims, lighting & fixtures installed with craftsmanship.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Consultation & Project Management</div>
+          <h3>Transparent budgeting & timelines</h3>
+          <p style="color:var(--muted)">Weekly updates, milestone checks and quality audits to keep projects on track.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="container" style="padding-top:20px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px">Featured Projects</h2>
+      <div class="portfolio-grid">
+        <div class="project" tabindex="0">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Modern living room"/>
+          <div class="meta"><strong>Modern Living</strong><div style="font-size:12px;color:#eaeef8;opacity:.8">Interior Design • Full Furnishing</div></div>
+        </div>
+        <div class="project" tabindex="0">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Kitchen remodel"/>
+          <div class="meta"><strong>Signature Kitchen</strong><div style="font-size:12px;color:#eaeef8;opacity:.8">Kitchen Remodel • Cabinets</div></div>
+        </div>
+        <div class="project" tabindex="0">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Bedroom design"/>
+          <div class="meta"><strong>Cozy Bedroom</strong><div style="font-size:12px;color:#eaeef8;opacity:.8">Wallpaper • Lighting</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px" class="before-after">
+        <div class="ba-wrap" id="baWrap">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Before" style="position:absolute;inset:0"/>
+          <div class="ba-slider" id="baSlider">
+            <img src="https://images.unsplash.com/photo-1549187774-b4e9f0440b6c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="After" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0)" id="baAfter"/>
+            <div class="ba-handle" id="baHandle"></div>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Before after slider" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="container" style="padding-top:20px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px">What clients say</h2>
+      <div class="testimonials">
+        <div>
+          <div class="test-card fadeUp">
+            <p style="margin:0 0 12px">"They turned our cramped kitchen into a bright, functional masterpiece. Communication and timelines were perfect."</p>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#0f1724,#111827);display:flex;align-items:center;justify-content:center">A</div>
+              <div>
+                <strong>Amrita S., Mumbai</strong>
+                <div style="font-size:13px;color:var(--muted)">Full Home Renovation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px">
+            <h4 style="margin:0 0 8px">Project Snapshot</h4>
+            <ul style="margin:0;padding-left:18px;color:var(--muted)">
+              <li>Average project timeline: 6–10 weeks</li>
+              <li>Fixed-price contracts & clear milestones</li>
+              <li>Complimentary 3D mockup on major packages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container" style="padding-top:20px">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:10px">Get in touch</h2>
+      <p style="color:var(--muted);margin-bottom:18px">Tell us about your project and we'll get back within 24 hours.</p>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px">
+          <form id="contactForm">
+            <input name="name" placeholder="Full name" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <input name="phone" placeholder="Phone" />
+            <select name="service">
+              <option>Choose service...</option>
+              <option>Interior Design</option>
+              <option>Full Renovation</option>
+              <option>Kitchen Remodeling</option>
+            </select>
+            <textarea name="message" placeholder="Brief project details"></textarea>
+            <button type="submit" class="cta">Send message</button>
+          </form>
+        </div>
+        <div style="padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)">
+          <h4 style="margin-top:0">Visit / Call</h4>
+          <p style="margin:6px 0;color:var(--muted)">123 Design Lane, Mumbai • +91 98765 43210</p>
+          <div style="margin-top:12px"><iframe title="map" src="https://www.google.com/maps?q=mumbai&output=embed" style="width:100%;height:220px;border:0;border-radius:10px"></iframe></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div>
+        <strong>HomeImprove</strong><div style="font-size:13px;color:var(--muted)">Design • Renovation • Detailing</div>
+      </div>
+      <div style="color:var(--muted)">© HomeImprove — All rights reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    // PARALLAX: move background slightly on scroll for depth
+    (function(){
+      const bg = document.querySelector('.parallax-bg');
+      const speed = parseFloat(bg.dataset.speed || 0.4);
+      function onScroll(){
+        const sc = window.scrollY;
+        bg.style.transform = `translateY(${sc * speed}px) scale(1.08)`;
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    })();
+
+    // INTERSECTION OBSERVER: reveal elements
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('inView');
+        });
+      },{threshold:0.18});
+      document.querySelectorAll('.fadeUp').forEach(el=>obs.observe(el));
+    })();
+
+    // BEFORE/AFTER slider logic
+    (function(){
+      const range = document.getElementById('baRange');
+      const after = document.getElementById('baAfter');
+      const handle = document.getElementById('baHandle');
+      const wrap = document.getElementById('baWrap');
+      function update(v){
+        after.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+        handle.style.left = `calc(${v}% - 2px)`;
+      }
+      range.addEventListener('input', (e)=> update(e.target.value));
+      // Drag support
+      let dragging=false;
+      handle.addEventListener('pointerdown',(e)=>{dragging=true;handle.setPointerCapture(e.pointerId)});
+      window.addEventListener('pointerup',()=>dragging=false);
+      window.addEventListener('pointermove',(e)=>{
+        if(!dragging) return;
+        const rect = wrap.getBoundingClientRect();
+        let p = ( (e.clientX - rect.left) / rect.width ) * 100;
+        p = Math.max(0, Math.min(100, p));
+        range.value = Math.round(p);
+        update(range.value);
+      });
+      update(range.value);
+    })();
+
+    // Simple form handlers (demo)
+    document.getElementById('quickForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thanks! We will contact you shortly. (Demo)');
+      this.reset();
+    });
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Message sent — we will reply within 24 hours. (Demo)');
+      this.reset();
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href === '#') return;
+        const el = document.querySelector(href);
+        if(!el) return;
+        e.preventDefault();
+        window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 72, behavior:'smooth'});
+      });
+    });
+
+    // Accessibility: keyboard focus style
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
